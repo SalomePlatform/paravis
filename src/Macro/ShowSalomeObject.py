@@ -28,8 +28,8 @@
 
 import tempfile, os
 
-from salome.kernel import SALOME_CMOD
-from salome.kernel import salome
+import SALOME
+import salome
 salome.salome_init()
 
 session = salome.naming_service.Resolve('/Kernel/Session')
@@ -40,7 +40,7 @@ import pvsimple
 for entry in selection:
     sobj = salome.myStudy.FindObjectID(entry)
     try:
-        from salome.kernel import GEOM
+        import GEOM
         from salome.geom import geomBuilder
         geompy = geomBuilder.New()
         go = sobj.GetObject()._narrow(GEOM.GEOM_Object)
@@ -60,7 +60,7 @@ for entry in selection:
         # not geom object
         pass
     try: 
-        from salome.kernel import SMESH
+        import SMESH
         from salome.smesh import smeshBuilder
         mesh = smeshBuilder.New()
         mo = sobj.GetObject()._narrow(SMESH.SMESH_Mesh)
